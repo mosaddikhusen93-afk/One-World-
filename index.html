@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091426">
+<title>One World AI</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#091426;color:#f5f7ff;
+ min-height:100vh;padding-bottom:85px
+}
+header{padding:25px 20px;background:#0d1b32}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+ width:48px;height:48px;border:2px solid #66e7f5;
+ border-radius:50%;display:grid;place-items:center;
+ color:#66e7f5;font-size:25px
+}
+.brand h2{font-size:23px}
+.brand p{color:#a8b8d0;font-size:13px;margin-top:5px}
+main{padding:22px 18px}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:27px;margin:12px 0 22px}
+h2{font-size:20px;margin-bottom:15px}
+.card{
+ background:#172b49;border:1px solid #304b70;
+ border-radius:22px;padding:20px;margin-bottom:18px
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{text-align:center}
+.stat p{font-size:13px;color:#b1bfd3}
+.stat strong{display:block;font-size:29px;color:#66e7f5;margin-top:10px}
+.progress{
+ height:10px;background:#344866;border-radius:20px;
+ margin-top:22px;overflow:hidden
+}
+.bar{height:100%;width:0;background:#65e5f1;transition:.3s}
+.muted{color:#aabbd1;line-height:1.7}
+button{
+ border:0;border-radius:12px;padding:13px 17px;
+ background:#5edeea;color:#092039;font-weight:bold;
+ cursor:pointer;font-size:15px
+}
+button.secondary{background:#253d5e;color:white}
+input,textarea{
+ width:100%;padding:15px;background:#0d1b30;
+ border:1px solid #405779;border-radius:12px;
+ color:white;font-size:16px;margin:8px 0 13px;
+ outline:none
+}
+.goal{
+ display:flex;align-items:center;gap:12px;
+ background:#203754;padding:14px;border-radius:12px;
+ margin:10px 0
+}
+.goal span{flex:1;line-height:1.5}
+.goal.done span{text-decoration:line-through;color:#91a3b9}
+.goal input{width:20px;margin:0}
+.goal button{padding:8px 11px;background:#57394b;color:white}
+.chatbox{height:330px;overflow-y:auto;margin-bottom:12px}
+.msg{
+ padding:13px 15px;border-radius:15px;
+ margin:10px 0;line-height:1.6;max-width:95%;
+ white-space:pre-wrap
+}
+.bot{background:#203957}
+.user{background:#075d68;margin-left:auto}
+.chatrow{display:flex;gap:8px}
+.chatrow input{margin:0;min-width:0}
+.chatrow button{padding:12px}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#142744;border-top:1px solid #304766;
+ display:grid;grid-template-columns:repeat(4,1fr);
+ padding:10px 4px;z-index:5
+}
+.nav button{
+ background:transparent;color:#aabbd1;
+ padding:10px 2px;font-size:12px
+}
+.nav button.active{background:#203d60;color:#68e6f2}
+.empty{text-align:center;color:#aabbd1;padding:25px}
+.small{font-size:13px;color:#9eb1ca}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">
+  <div class="logo">◎</div>
+  <div>
+   <h2>One World AI</h2>
+   <p>ছোট পদক্ষেপ, বড় অগ্রগতি</p>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+ <h1>স্বাগতম! 👋</h1>
+
+ <div class="card">
+  <h2>আজকের লক্ষ্য</h2>
+  <p class="muted">আজ একটি ছোট কাজ শেষ করো। প্রতিটি পদক্ষেপ তোমাকে সামনে এগিয়ে নেবে।</p>
+  <br>
+  <button onclick="showPage('goals')">আমার লক্ষ্য দেখো →</button>
+ </div>
+
+ <div class="card">
+  <h2>আমার অগ্রগতি</h2>
+  <div class="stats">
+   <div class="stat"><p>মোট কাজ</p><strong id="homeTotal">0</strong></div>
+   <div class="stat"><p>সম্পন্ন</p><strong id="homeDone">0</strong></div>
+   <div class="stat"><p>অগ্রগতি</p><strong id="homePercent">0%</strong></div>
+  </div>
+  <div class="progress"><div class="bar" id="homeBar"></div></div>
+ </div>
+
+ <div class="card">
+  <h2>আজকের কথা</h2>
+  <p class="muted">একদিনে সব বদলাতে হবে না। আজ একটি ছোট কাজ শেষ করাই অগ্রগতি।</p>
+ </div>
+
+ <div class="card">
+  <h2>One World AI</h2>
+  <p class="muted">একটি স্বপ্ন, একটি উদ্যোগ, সারা বিশ্বের মানুষের জন্য AI প্রযুক্তি তৈরি করার যাত্রা।</p>
+ </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section id="assistant" class="page">
+ <h1>AI Assistant 🤖</h1>
+ <div class="card">
+  <p class="muted">তোমার প্রশ্ন লিখো। আমি এখন প্রাথমিক অফলাইন সহকারী হিসেবে উত্তর দেব।</p>
+  <div class="chatbox" id="chatbox">
+   <div class="msg bot">হ্যালো! আমি One World AI-এর সহকারী। তোমাকে কীভাবে সাহায্য করতে পারি?</div>
+  </div>
+  <div class="chatrow">
+   <input id="chatInput" placeholder="এখানে লিখো..." onkeydown="if(event.key==='Enter')sendMessage()">
+   <button onclick="sendMessage()">পাঠাও</button>
+  </div>
+  <p class="small">বর্তমানে এটি ডেমো সহকারী। লাইভ AI সংযোগ এখনো যুক্ত হয়নি।</p>
+ </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals" class="page">
+ <h1>আমার লক্ষ্য 🚩</h1>
+ <div class="card">
+  <h2>নতুন কাজ যোগ করো</h2>
+  <input id="goalInput" placeholder="তোমার লক্ষ্য লিখো...">
+  <button onclick="addGoal()">+ লক্ষ্য যোগ করো</button>
+ </div>
+ <div class="card">
+  <h2>আমার কাজের তালিকা</h2>
+  <div id="goalList"><p class="empty">এখনো কোনো লক্ষ্য যোগ করা হয়নি।</p></div>
+ </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress" class="page">
+ <h1>আমার অগ্রগতি 📊</h1>
+ <div class="card">
+  <div class="stats">
+   <div class="stat"><p>সম্পন্ন কাজ</p><strong id="totalDone">0</strong></div>
+   <div class="stat"><p>মোট কাজ</p><strong id="totalGoals">0</strong></div>
+   <div class="stat"><p>অগ্রগতি</p><strong id="percent">0%</strong></div>
+  </div>
+  <div class="progress"><div class="bar" id="progressBar"></div></div>
+ </div>
+ <div class="card">
+  <h2>তোমার অনুপ্রেরণা</h2>
+  <p class="muted">সফলতা একদিনে আসে না। প্রতিদিনের ছোট ছোট কাজই বড় স্বপ্ন পূরণ করে।</p>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav">
+ <button class="active" onclick="showPage('home',this)">⌂<br>Home</button>
+ <button onclick="showPage('assistant',this)">◎<br>AI Assistant</button>
+ <button onclick="showPage('goals',this)">⚑<br>My Goals</button>
+ <button onclick="showPage('progress',this)">▥<br>Progress</button>
+</nav>
+
+<script>
+let goals=JSON.parse(localStorage.getItem('owa_goals')||'[]');
+
+function save(){
+ localStorage.setItem('owa_goals',JSON.stringify(goals));
+ render();
+}
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else{
+  const index=['home','assistant','goals','progress'].indexOf(id);
+  document.querySelectorAll('.nav button')[index].classList.add('active');
+ }
+}
+
+function addGoal(){
+ const input=document.getElementById('goalInput');
+ const title=input.value.trim();
+ if(!title){alert('আগে একটি লক্ষ্য লেখো।');return;}
+ goals.push({id:Date.now(),title:title,done:false});
+ input.value='';
+ save();
+}
+
+function toggleGoal(id){
+ goals=goals.map(g=>g.id===id?{...g,done:!g.done}:g);
+ save();
+}
+
+function deleteGoal(id){
+ if(!confirm('এই লক্ষ্যটি মুছে ফেলবে?'))return;
+ goals=goals.filter(g=>g.id!==id);
+ save();
+}
+
+function render(){
+ const list=document.getElementById('goalList');
+ list.innerHTML='';
+ if(goals.length===0){
+  list.innerHTML='<p class="empty">এখনো কোনো লক্ষ্য যোগ করা হয়নি।</p>';
+ }
+ goals.forEach(g=>{
+  const div=document.createElement('div');
+  div.className='goal'+(g.done?' done':'');
+  const check=document.createElement('input');
+  check.type='checkbox';
+  check.checked=g.done;
+  check.onchange=()=>toggleGoal(g.id);
+  const span=document.createElement('span');
+  span.textContent=g.title;
+  const del=document.createElement('button');
+  del.textContent='✕';
+  del.onclick=()=>deleteGoal(g.id);
+  div.append(check,span,del);
+  list.appendChild(div);
+ });
+ const total=goals.length;
+ const done=goals.filter(g=>g.done).length;
+ const pct=total?Math.round(done/total*100):0;
+ document.getElementById('homeTotal').textContent=total;
+ document.getElementById('homeDone').textContent=done;
+ document.getElementById('homePercent').textContent=pct+'%';
+ document.getElementById('homeBar').style.width=pct+'%';
+ document.getElementById('totalGoals').textContent=total;
+ document.getElementById('totalDone').textContent=done;
+ document.getElementById('percent').textContent=pct+'%';
+ document.getElementById('progressBar').style.width=pct+'%';
+}
+
+function sendMessage(){
+ const input=document.getElementById('chatInput');
+ const message=input.value.trim();
+ if(!message)return;
+ addChat(message,'user');
+ input.value='';
+ let reply='আমি এখন একটি প্রাথমিক অফলাইন সহকারী। তোমার লক্ষ্য লিখে রাখো এবং ধাপে ধাপে কাজ করো।';
+ const m=message.toLowerCase();
+ if(m.includes('হ্যালো')||m.includes('hello')||m.includes('hi')){
+  reply='হ্যালো বন্ধু! One World AI-তে তোমাকে স্বাগতম। কী নিয়ে কাজ করতে চাও?';
+ }else if(m.includes('লক্ষ্য')||m.includes('goal')){
+  reply='My Goals মেনুতে গিয়ে নতুন লক্ষ্য যোগ করো। কাজ শেষ হলে টিক চিহ্ন দাও।';
+ }else if(m.includes('অগ্রগতি')||m.includes('progress')){
+  reply='Progress মেনুতে তোমার সম্পন্ন কাজের সংখ্যা ও অগ্রগতির শতাংশ দেখতে পারবে।';
+ }else if(m.includes('ধন্যবাদ')){
+  reply='তোমাকে স্বাগতম! তোমার স্বপ্ন পূরণের পথে এগিয়ে চলো।';
+ }
+ setTimeout(()=>addChat(reply,'bot'),300);
+}
+
+function addChat(text,type){
+ const box=document.getElementById('chatbox');
+ const div=document.createElement('div');
+ div.className='msg '+type;
+ div.textContent=text;
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+}
+
+render();
+</script>
+
+</body>
+</html>
